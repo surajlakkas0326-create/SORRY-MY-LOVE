@@ -1405,20 +1405,54 @@ button {
 .sorry-stage {
   position: relative;
   overflow: hidden;
-  max-width: 820px;
+  max-width: 980px;
   margin: 0 auto;
-  text-align: center;
-  padding: clamp(36px, 5vw, 60px) clamp(22px, 4vw, 48px);
-  border-radius: 30px;
-  background: radial-gradient(circle at 50% 25%, rgba(217, 59, 96, 0.22), rgba(24, 9, 17, 0.94));
-  border: 1px solid rgba(247, 197, 211, 0.28);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  padding: clamp(30px, 4.5vw, 52px);
+  border-radius: 32px;
+  background: radial-gradient(circle at 28% 30%, rgba(222, 53, 97, 0.24), rgba(20, 6, 13, 0.95));
+  border: 1px solid rgba(255, 192, 212, 0.3);
+  box-shadow: 0 32px 95px rgba(0, 0, 0, 0.62);
   transition: border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
 .sorry-stage-healed {
-  border-color: rgba(242, 207, 151, 0.65);
-  box-shadow: 0 30px 95px rgba(217, 59, 96, 0.32), 0 0 60px rgba(242, 207, 151, 0.16);
+  border-color: rgba(246, 213, 158, 0.68);
+  box-shadow: 0 34px 100px rgba(222, 53, 97, 0.34), 0 0 65px rgba(246, 213, 158, 0.2);
+}
+
+.sorry-bg-photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sorry-bg-img {
+  position: absolute;
+  top: 0;
+  width: 48%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  filter: sepia(18%) contrast(1.06);
+}
+
+.sorry-bg-left {
+  left: -3%;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 25%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 25%, transparent 98%);
+}
+
+.sorry-bg-right {
+  right: -3%;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 25%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 25%, transparent 98%);
+}
+
+.sorry-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(22, 6, 14, 0.64), rgba(14, 4, 9, 0.9));
 }
 
 .sorry-float-layer {
@@ -1426,15 +1460,16 @@ button {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 4;
 }
 
 .sorry-floater {
   position: absolute;
-  bottom: 42%;
-  font-size: 1rem;
+  bottom: 36%;
+  font-size: 1.02rem;
   font-weight: 600;
   color: var(--rose-soft);
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
   animation: floatSorryUp 2.1s ease-out forwards;
 }
 
@@ -1448,15 +1483,44 @@ button {
   }
   100% {
     opacity: 0;
-    transform: translate(var(--drift, 0px), -190px) scale(1.15);
+    transform: translate(var(--drift, 0px), -200px) scale(1.18);
   }
+}
+
+.sorry-content-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.sorry-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sorry-counter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 192, 212, 0.25);
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-bottom: 10px;
 }
 
 .sorry-heart-stage {
   position: relative;
-  width: 170px;
-  height: 170px;
-  margin: 18px auto 22px;
+  width: 184px;
+  height: 184px;
+  margin: 8px auto 14px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1474,7 +1538,7 @@ button {
 .orbit-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(242, 207, 151, 0.4);
+  border: 1px dashed rgba(246, 213, 158, 0.45);
   pointer-events: none;
 }
 
@@ -1485,7 +1549,7 @@ button {
 
 .orbit-ring-inner {
   inset: 16px;
-  border-color: rgba(255, 117, 151, 0.45);
+  border-color: rgba(255, 117, 151, 0.5);
   animation: spinSlowReverse 10s linear infinite;
 }
 
@@ -1500,9 +1564,9 @@ button {
 }
 
 .sorry-heart-svg {
-  width: 108px;
-  height: 100px;
-  filter: drop-shadow(0 12px 26px rgba(217, 59, 96, 0.55));
+  width: 114px;
+  height: 106px;
+  filter: drop-shadow(0 14px 28px rgba(222, 53, 97, 0.6));
   animation: heartbeat 2.1s ease-in-out infinite;
 }
 
@@ -1533,23 +1597,58 @@ button {
 .sorry-infinity-badge {
   position: absolute;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #fff8f2;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
   pointer-events: none;
+}
+
+.sorry-ecg-svg {
+  width: 220px;
+  height: 36px;
+  margin-bottom: 6px;
+}
+
+.sorry-ecg-path {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: ecgPulse 2.4s linear infinite;
+}
+
+@keyframes ecgPulse {
+  0% {
+    stroke-dashoffset: 340;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.4;
+  }
+}
+
+.sorry-tap-caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sorry-interactive-col {
+  text-align: left;
 }
 
 .sorry-kinetic-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 10px;
+  line-height: 1.08;
+  margin-bottom: 8px;
 }
 
 .sorry-shimmer-word {
-  background: linear-gradient(110deg, #ff7597 0%, #f2cf97 45%, #fff5f7 65%, #ff7597 100%);
+  background: linear-gradient(110deg, #ff7597 0%, #f6d59e 45%, #fff5f7 65%, #ff7597 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1565,16 +1664,63 @@ button {
 
 .sorry-cycling-line {
   font-family: var(--font-script);
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
   color: var(--gold);
-  min-height: 2.4rem;
-  margin-bottom: 24px;
+  min-height: 2.2rem;
+  margin-bottom: 18px;
   animation: fadeUp 0.6s ease;
 }
 
+.sorry-mood-box {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 192, 212, 0.18);
+  margin-bottom: 20px;
+}
+
+.sorry-mood-heading {
+  font-size: 0.82rem;
+  color: var(--rose-soft);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.sorry-mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sorry-mood-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 192, 212, 0.18);
+  transition: all 0.2s ease;
+}
+
+.sorry-mood-pill.active,
+.sorry-mood-pill:hover {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(222, 53, 97, 0.72), rgba(169, 34, 70, 0.86));
+  border-color: rgba(246, 213, 158, 0.45);
+}
+
+.sorry-mood-reply {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: #fff5f7;
+  animation: fadeUp 0.35s ease;
+}
+
 .sorry-meter-wrap {
-  max-width: 400px;
-  margin: 0 auto 24px;
+  margin-bottom: 20px;
 }
 
 .sorry-meter-labels {
@@ -1590,15 +1736,37 @@ button {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  border: 1px solid rgba(247, 197, 211, 0.18);
+  border: 1px solid rgba(247, 197, 211, 0.2);
 }
 
 .sorry-meter-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e94b71, #f2cf97);
-  box-shadow: 0 0 16px rgba(242, 207, 151, 0.55);
+  background: linear-gradient(90deg, #e94b71, #f6d59e);
+  box-shadow: 0 0 16px rgba(246, 213, 158, 0.6);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sorry-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .sorry-content-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sorry-interactive-col {
+    text-align: center;
+  }
+
+  .sorry-mood-pills,
+  .sorry-actions-row {
+    justify-content: center;
+  }
 }
 
 /* Finale Forgiveness Section */
